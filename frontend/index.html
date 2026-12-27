@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acme Corp — Corporate Event Management</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">AC</div>
+        <div>
+          <h1>Acme Corp Events</h1>
+          <p class="subtitle">Internal Corporate Event Management Portal</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="/docs" target="_blank" class="btn btn-ghost">Swagger UI</a>
+        <div id="auth-status" class="auth-status"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- Left Sidebar: Auth + Create/Edit Event -->
+    <aside class="sidebar">
+      <section class="card" id="auth-card">
+        <div class="tabs">
+          <button class="tab active" data-auth-tab="login">Sign In</button>
+          <button class="tab" data-auth-tab="register">Register</button>
+        </div>
+
+        <form id="login-form" class="stack">
+          <label>
+            Work Email
+            <input type="email" id="login-email" placeholder="sara@acmecorp.com" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="login-password" placeholder="••••••••" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Sign In (Get JWT)</button>
+        </form>
+
+        <form id="register-form" class="stack hidden">
+          <label>
+            Full Name
+            <input type="text" id="reg-name" placeholder="Ayesha Khan" required />
+          </label>
+          <label>
+            Work Email
+            <input type="email" id="reg-email" placeholder="ayesha@acmecorp.com" required />
+          </label>
+          <label>
+            Password (min 6 chars)
+            <input type="password" id="reg-password" minlength="6" placeholder="••••••••" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Create Employee Account</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2 id="event-form-title">Create Event</h2>
+          <button id="cancel-edit-btn" class="btn btn-ghost btn-sm hidden" type="button">Cancel</button>
+        </div>
+        <p class="hint">Creating, updating, and deleting events require signing in with JWT.</p>
+        <form id="event-form" class="stack">
+          <input type="hidden" id="event-id" />
+          <label>
+            Event Title
+            <input type="text" id="event-title" placeholder="Q4 Product Launch" required />
+          </label>
+          <label>
+            Description
+            <textarea id="event-description" rows="3" placeholder="Agenda, speakers, and goals..." required></textarea>
+          </label>
+          <div class="grid-2">
+            <label>
+              Event Date
+              <input type="date" id="event-date" required />
+            </label>
+            <label>
+              Max Capacity
+              <input type="number" id="event-capacity" min="1" value="50" required />
+            </label>
+          </div>
+          <label>
+            Location
+            <input type="text" id="event-location" placeholder="Main Auditorium, HQ" required />
+          </label>
+          <button type="submit" class="btn btn-primary" id="event-submit-btn">Create Event</button>
+        </form>
+      </section>
+    </aside>
+
+    <!-- Main Area: Filter Bar + Events Grid + Registrations Drawer -->
+    <section class="content">
+      <div class="card filter-bar">
+        <input type="text" id="search-title" placeholder="Search events by title (e.g., Python)..." />
+        <input type="date" id="filter-date" />
+        <button id="apply-filters-btn" class="btn btn-primary" type="button">Filter</button>
+        <button id="clear-filters-btn" class="btn btn-ghost" type="button">Reset</button>
+      </div>
+
+      <div id="events-grid" class="events-grid"></div>
+
+      <div class="pagination">
+        <button id="prev-page-btn" class="btn btn-ghost btn-sm" type="button">Previous</button>
+        <span id="page-indicator" class="hint">Page 1</span>
+        <button id="next-page-btn" class="btn btn-ghost btn-sm" type="button">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Registrations Modal -->
+  <div id="reg-modal" class="modal hidden">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog card">
+      <div class="card-header">
+        <div>
+          <h2 id="modal-event-title">Event Registrations</h2>
+          <p id="modal-event-meta" class="hint"></p>
+        </div>
+        <button id="close-modal-btn" class="btn btn-ghost btn-sm" type="button">Close</button>
+      </div>
+
+      <form id="attendee-form" class="attendee-form">
+        <input type="text" id="att-name" placeholder="Employee Name" required />
+        <input type="email" id="att-email" placeholder="employee@acmecorp.com" required />
+        <input type="text" id="att-dept" placeholder="Department (optional)" />
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+
+      <div id="registrations-list" class="registrations-list"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
